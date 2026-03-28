@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: reggie_take_out
+  # 注意：datasource 必须比 spring 缩进两个空格
+  datasource:
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/reggie?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false
+      username: root
+      password: 123456
+
+# mybatis-plus 必须顶格写，与 spring 平级
+mybatis-plus:
+  configuration:
+    # 开启驼峰命名自动映射（解决数据库 create_time 对应 Java createTime 的问题）
+    map-underscore-to-camel-case: true
+    # 在控制台打印 SQL 日志，方便你调试代码
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 主键生成策略：使用雪花算法生成 ID
+      id-type: assign_id
